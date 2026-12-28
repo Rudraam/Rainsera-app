@@ -9,26 +9,26 @@ const ink = Color(0xFF33200F);
 bool isUrdu(String s) => RegExp(r'[\u0600-\u06FF]').hasMatch(s);
 
 TextStyle verseStyle(String s, double size) => TextStyle(
-      fontFamily: 'Alegreya',
-      fontFamilyFallback: const ['Gurmukhi', 'Devanagari', 'Nastaliq'],
-      fontSize: size,
-      height: isUrdu(s) ? 2.2 : 1.6,
-      color: ink,
-    );
+  fontFamily: 'Alegreya',
+  fontFamilyFallback: const ['Gurmukhi', 'Devanagari', 'Nastaliq'],
+  fontSize: size,
+  height: isUrdu(s) ? 2.2 : 1.6,
+  color: ink,
+);
 
 class RainseraApp extends StatelessWidget {
   const RainseraApp({super.key});
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Rainsera',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF8A5A1C)),
-          scaffoldBackgroundColor: page,
-        ),
-        home: const TypingTest(),
-      );
+    title: 'Rainsera',
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF8A5A1C)),
+      scaffoldBackgroundColor: page,
+    ),
+    home: const TypingTest(),
+  );
 }
 
 class TypingTest extends StatefulWidget {
@@ -56,65 +56,66 @@ class _TypingTestState extends State<TypingTest> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 680),
-              child: ListView(
-                padding: const EdgeInsets.all(24),
-                children: [
-                  Text('Rainsera',
-                      style: verseStyle('', 40)
-                          .copyWith(fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 16),
-                  ValueListenableBuilder<TextEditingValue>(
-                    valueListenable: _text,
-                    builder: (context, value, _) {
-                      final direction = isUrdu(value.text)
-                          ? TextDirection.rtl
-                          : TextDirection.ltr;
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          TextField(
-                            controller: _text,
-                            minLines: 2,
-                            maxLines: 6,
-                            textDirection: direction,
-                            style: verseStyle(value.text, 20),
-                            decoration: const InputDecoration(
-                              labelText: 'Write about your day',
-                              filled: true,
-                              fillColor: sheet,
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          SelectableText(
-                            'The app received:\n${value.text}',
-                            textDirection: direction,
-                            style: verseStyle(value.text, 20),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                  for (final verse in _verses)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 32),
-                      child: SelectableText(
-                        verse,
-                        textAlign: TextAlign.center,
-                        textDirection: isUrdu(verse)
-                            ? TextDirection.rtl
-                            : TextDirection.ltr,
-                        style: verseStyle(verse, 24),
-                      ),
-                    ),
-                ],
+    body: SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: ListView(
+            padding: const EdgeInsets.all(24),
+            children: [
+              Text(
+                'Rainsera',
+                style: verseStyle('', 40).copyWith(fontWeight: FontWeight.w700),
               ),
-            ),
+              const SizedBox(height: 16),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _text,
+                builder: (context, value, _) {
+                  final direction = isUrdu(value.text)
+                      ? TextDirection.rtl
+                      : TextDirection.ltr;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      TextField(
+                        controller: _text,
+                        minLines: 2,
+                        maxLines: 6,
+                        textDirection: direction,
+                        style: verseStyle(value.text, 20),
+                        decoration: const InputDecoration(
+                          labelText: 'Write about your day',
+                          filled: true,
+                          fillColor: sheet,
+                          border: OutlineInputBorder(),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      SelectableText(
+                        'The app received:\n${value.text}',
+                        textDirection: direction,
+                        style: verseStyle(value.text, 20),
+                      ),
+                    ],
+                  );
+                },
+              ),
+              for (final verse in _verses)
+                Padding(
+                  padding: const EdgeInsets.only(top: 32),
+                  child: SelectableText(
+                    verse,
+                    textAlign: TextAlign.center,
+                    textDirection: isUrdu(verse)
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                    style: verseStyle(verse, 24),
+                  ),
+                ),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }

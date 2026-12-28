@@ -7,7 +7,9 @@ void main() {
     await tester.pumpWidget(const RainseraApp());
     await tester.enterText(find.byType(TextField), 'ਅੱਜ ਬਹੁਤ ਥੱਕ ਗਿਆ ਹਾਂ');
     await tester.pump();
-    expect(find.text('The app received:\nਅੱਜ ਬਹੁਤ ਥੱਕ ਗਿਆ ਹਾਂ'),
-        findsOneWidget);
+    expect(
+      find.text('The app received:\nਅੱਜ ਬਹੁਤ ਥੱਕ ਗਿਆ ਹਾਂ'),
+      findsOneWidget,
+    );
   });
 }
